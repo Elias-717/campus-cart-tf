@@ -1,0 +1,19 @@
+# Logs
+storage/logs/*.log
+
+# Uploaded product images (user-generated at runtime)
+public/Images/products/
+
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+
+# Dependency dirs (if ever added)
+/vendor/
+/node_modules/
+
+# Local env overrides (keep app/config/env.php for XAMPP defaults,
+# but ignore any personal copies)
+app/config/env.local.php

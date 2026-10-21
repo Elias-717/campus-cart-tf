@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CampusCart | Login</title>
+    <style>
+      :root {
+        --royal-blue: #2f4fa2;
+        --brand-yellow: #f6ee59;
+      }
+      body {
+        background: #f8f9fb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: "Inter", sans-serif;
+      }
+      .login-card {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 800;
+        color: var(--royal-blue);
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+      }
+      .logo-sq {
+        background: var(--brand-yellow);
+        padding: 5px 10px;
+        border-radius: 5px;
+        border: 2px solid var(--royal-blue);
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #333;
+      }
+      .subtitle {
+        color: #888;
+        margin-bottom: 30px;
+        font-size: 0.9rem;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        outline: none;
+      }
+      .login-btn {
+        width: 50%;
+        padding: 14px;
+        background: linear-gradient(135deg, #2f4fa2, #3b63d1);
+        color: white;
+        border: none;
+        border-radius: 30px; /* 🔑 pill-style button */
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        box-shadow: 0 8px 18px rgba(47, 79, 162, 0.35);
+        transition: transform 0.25s ease, box-shadow 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .login-btn:hover {
+        background: linear-gradient(135deg, #3b63d1, #2f4fa2);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(47, 79, 162, 0.45);
+      }
+
+      .login-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 6px 12px rgba(47, 79, 162, 0.3);
+      }
+
+      .footer-text {
+        margin-top: 20px;
+        font-size: 0.85rem;
+        color: #666;
+      }
+      .footer-text a {
+        color: var(--royal-blue);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      /* ==================================================
+   📱 RESPONSIVE INPUT & BUTTON WIDTH (IMPROVED)
+   ================================================== */
+
+      /* Tablets */
+      @media (max-width: 768px) {
+        input,
+        .login-btn {
+          width: 85%; /* balanced tablet width */
+          margin-left: auto;
+          margin-right: auto;
+          display: block;
+        }
+      }
+
+      /* Small phones */
+      @media (max-width: 480px) {
+        input,
+        .login-btn {
+          width: 90%; /* 🔑 wider for usability */
+        }
+      }
+
+      /* Very small phones (optional but recommended) */
+      @media (max-width: 360px) {
+        input,
+        .login-btn {
+          width: 95%; /* maximum comfort */
+        }
+      }
+
+      .login-btn {
+        width: 50%; /* 🔑 fixed width for larger screens */
+      }
+
+      .login-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-card">
+      <div class="logo">
+        <div class="logo-sq">TF</div>
+        CampusCart
+      </div>
+      <h1>Welcome back</h1>
+      <p class="subtitle">Please enter your details</p>
+      <form id="loginForm" method="POST" action="../app/auth/login.php">
+        <input
+          type="email"
+          name="email"
+          id="loginEmail"
+          placeholder="Email address"
+          required
+        />
+        <input
+          type="password"
+          name="password"
+          id="loginPass"
+          placeholder="Password"
+          required
+        />
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+
+      <p class="footer-text">
+        Don't have an account? <a href="register.html">Sign up</a>
+      </p>
+    </div>
+    <!-- <script src="./js/auth.js"></script> -->
+  </body>
+</html>
