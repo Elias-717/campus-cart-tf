@@ -7,6 +7,7 @@ if (!isset($_SESSION['USER_ID'])) {
 }
 
 require_once "../app/config/db.php";
+require_once "../app/utils/csrf.php";
 
 $db = DB::connect();
 $user_id = $_SESSION['USER_ID'];
@@ -36,6 +37,7 @@ function toastMessage() {
     if ($e === "notfound") return ["error", "Address not found."];
     if ($e === "unauthorized") return ["error", "Unauthorized action."];
     if ($e === "default_delete") return ["error", "Default address cannot be deleted. Set another default first."];
+    if ($e === "csrf") return ["error", "Security check failed. Please try again."];
     return ["error", "Something went wrong."];
   }
 
@@ -408,11 +410,13 @@ $toast = toastMessage();
 
           <?php if ($a['IS_DEFAULT'] != 1): ?>
             <form action="../app/address/set_default_address.php" method="POST">
+              <?= csrf_field() ?>
               <input type="hidden" name="address_id" value="<?= $a['ADDRESS_ID'] ?>">
               <button class="small"><i class="fa-solid fa-star"></i> Set Default</button>
             </form>
 
             <form action="../app/address/delete_address.php" method="POST" onsubmit="return confirm('Delete this address?')">
+              <?= csrf_field() ?>
               <input type="hidden" name="address_id" value="<?= $a['ADDRESS_ID'] ?>">
               <button class="small danger"><i class="fa-solid fa-trash"></i> Delete</button>
             </form>
@@ -432,6 +436,7 @@ $toast = toastMessage();
   <div class="box">
     <h3>Add New Address</h3>
     <form action="../app/address/add_address.php" method="POST">
+      <?= csrf_field() ?>
       <label>Address Details *</label>
       <input type="text" name="address_details" required>
 
@@ -454,6 +459,7 @@ $toast = toastMessage();
   <div class="box">
     <h3>Edit Address</h3>
     <form action="../app/address/update_address.php" method="POST">
+      <?= csrf_field() ?>
       <input type="hidden" id="edit_id" name="address_id">
 
       <label>Address Details *</label>

@@ -1,11 +1,14 @@
 <?php
 session_start();
 require_once "../config/db.php";
+require_once __DIR__ . "/../utils/csrf.php";
 
 if (!isset($_SESSION['USER_ID'])) {
     header("Location: ../../public/login.html");
     exit;
 }
+
+csrf_verify("../../public/profile.php");
 
 $db = DB::connect();
 $user_id = $_SESSION['USER_ID'];

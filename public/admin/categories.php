@@ -15,6 +15,7 @@ $cats = $db->query("SELECT CATEGORY_ID, CATEGORY_NAME FROM CATEGORY ORDER BY CAT
 
 <div class="card">
   <form class="form-row" action="../../app/admin/category_create.php" method="POST" style="margin:0;">
+    <?= csrf_field() ?>
     <div style="flex:1;min-width:220px;">
       <input class="input" name="category_name" placeholder="New category name..." required>
     </div>
@@ -35,6 +36,7 @@ $cats = $db->query("SELECT CATEGORY_ID, CATEGORY_NAME FROM CATEGORY ORDER BY CAT
             <td>
               <form action="../../app/admin/category_delete.php" method="POST" style="margin:0;"
                     onsubmit="return confirm('Delete this category? Products using it cannot exist.');">
+                <?= csrf_field() ?>
                 <input type="hidden" name="category_id" value="<?= (int)$c['CATEGORY_ID'] ?>">
                 <button class="btn btn-danger" type="submit"><i class="fa-solid fa-trash"></i> Delete</button>
               </form>

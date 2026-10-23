@@ -44,6 +44,7 @@ $statuses = ["pending","processing","delivered","cancelled"];
           </td>
           <td>
             <form method="POST" action="../../app/admin/order_update_status.php" style="display:flex;gap:10px;align-items:center;margin:0;">
+              <?= csrf_field() ?>
               <input type="hidden" name="order_id" value="<?= (int)$o['ORDER_ID'] ?>">
               <select name="status" style="max-width:180px;">
                 <?php foreach ($statuses as $s): ?>

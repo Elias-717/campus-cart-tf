@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once __DIR__ . "/../config/db.php";
+require_once __DIR__ . "/../utils/csrf.php";
 
 /* Must be a logged-in customer */
 if (!isset($_SESSION['USER_ID'])) {
@@ -12,6 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   header("Location: ../../public/cart.php");
   exit;
 }
+
+csrf_verify("../../public/cart.php");
 
 $userId = (int)$_SESSION['USER_ID'];
 $raw    = $_POST['cart'] ?? '[]';

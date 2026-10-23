@@ -7,6 +7,9 @@ if (!isset($_SESSION['USER_ID'])) {
 }
 
 require_once "../config/db.php";
+require_once __DIR__ . "/../utils/csrf.php";
+csrf_verify("../../public/addresses.php");
+
 $db = DB::connect();
 
 $user_id = $_SESSION['USER_ID'];

@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once __DIR__ . "/../app/config/db.php";
+require_once __DIR__ . "/../app/utils/csrf.php";
 
 $db = DB::connect();
 
@@ -89,6 +90,7 @@ if ($isLoggedIn) {
         case 'invalid_items': $errMsg = "Some items are no longer available and were not ordered. Please re-add them from the catalog."; break;
         case 'out_of_stock':  $errMsg = "One of your items is out of stock. Please reduce the quantity."; break;
         case 'server':        $errMsg = "Something went wrong placing your order. Please try again."; break;
+        case 'csrf':          $errMsg = "Security check failed. Please try again."; break;
         default:              $errMsg = "Something went wrong."; break;
       }
     }
@@ -131,6 +133,7 @@ if ($isLoggedIn) {
       <div id="invalidWarn" class="warn" style="display:none;"></div>
 
       <form id="checkoutForm" method="POST" action="../app/order/checkout.php">
+        <?= csrf_field() ?>
         <input type="hidden" name="cart" id="cartField">
         <?php if ($isLoggedIn): ?>
           <button class="btn btn-primary" id="checkoutBtn" type="submit">

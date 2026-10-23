@@ -36,6 +36,7 @@ $rows = $db->query("
             <td><span class="badge-pill <?= ((int)$r['QTY']<=0?'badge-red':'badge-green') ?>"><?= (int)$r['QTY'] ?></span></td>
             <td>
               <form method="POST" action="../../app/admin/inventory_update.php">
+                <?= csrf_field() ?>
                 <input type="hidden" name="product_id" value="<?= $r['PRODUCT_ID'] ?>">
                 <input type="number" name="quantity" value="<?= $r['QTY'] ?>" required>
                 <button class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>

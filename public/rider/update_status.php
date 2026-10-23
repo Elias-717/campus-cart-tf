@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . "/rider_guard.php";
 require_once "../../app/config/db.php";
+require_once __DIR__ . "/../../app/utils/csrf.php";
+csrf_verify("deliveries.php");
 
 $db = DB::connect();
 

@@ -3,6 +3,8 @@ session_start();
 if (!isset($_SESSION['ROLE_ID']) || (int)$_SESSION['ROLE_ID'] !== 3) { header("Location: ../../public/login.html"); exit; }
 
 require_once "../config/db.php";
+require_once __DIR__ . "/../utils/csrf.php";
+csrf_verify("../../public/admin/users.php");
 $db = DB::connect();
 
 $user_id = (int)($_POST['user_id'] ?? 0);

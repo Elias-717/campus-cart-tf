@@ -93,6 +93,7 @@ $products = $db->query("
 
               <form action="../../app/admin/product_delete.php" method="POST" style="margin:0;"
                     onsubmit="return confirm('Delete this product? (Inventory will also be deleted)');">
+                <?= csrf_field() ?>
                 <input type="hidden" name="product_id" value="<?= (int)$p['PRODUCT_ID'] ?>">
                 <button class="btn btn-danger" type="submit">
                   <i class="fa-solid fa-trash"></i> Delete
@@ -116,6 +117,7 @@ $products = $db->query("
     <h3>Add Product</h3>
 
     <form action="../../app/admin/product_create.php" method="POST" enctype="multipart/form-data">
+      <?= csrf_field() ?>
       <label>Product Name *</label>
       <input class="input" type="text" name="product_name" required>
 
@@ -168,6 +170,7 @@ $products = $db->query("
     <h3>Edit Product</h3>
 
     <form action="../../app/admin/product_update.php" method="POST" enctype="multipart/form-data">
+      <?= csrf_field() ?>
       <input type="hidden" id="edit_product_id" name="product_id">
 
       <label>Product Name *</label>

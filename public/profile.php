@@ -8,6 +8,7 @@ if (!isset($_SESSION['USER_ID'])) {
 }
 
 require_once "../app/config/db.php";
+require_once "../app/utils/csrf.php";
 $db = DB::connect();
 
 $user_id = $_SESSION['USER_ID'];
@@ -619,6 +620,7 @@ input {
 
 
       <form action="../app/auth/update_profile.php" method="POST">
+        <?= csrf_field() ?>
         <div class="row">
           <div class="field">
             <label>Full Name</label>
@@ -714,6 +716,7 @@ function toggleSidebar() {
     <h3 style="margin-top:0;color:#1f2f5c;">Add Delivery Address</h3>
 
     <form action="../app/address/add_address.php" method="POST">
+      <?= csrf_field() ?>
       <label style="font-weight:800;color:#555;">Address Details *</label>
       <input type="text" name="address_details" required placeholder="Example: AIU Hostel Block A, Level 2">
 

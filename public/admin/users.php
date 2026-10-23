@@ -128,6 +128,7 @@ $roles = $db->query("SELECT ROLE_ID, ROLE_NAME FROM ROLE ORDER BY ROLE_ID")->fet
 <!-- ONLY SHOW DROPDOWN IF NOT ADMIN -->
 <?php if ($u['ROLE_ID'] != 3): ?>
     <form action="../../app/admin/user_update_role.php" method="POST" style="display:flex; gap:12px; align-items:center;">
+        <?= csrf_field() ?>
         <input type="hidden" name="user_id" value="<?= $u['USER_ID'] ?>">
 
         <select name="role_id" class="role-select">
@@ -149,6 +150,7 @@ $roles = $db->query("SELECT ROLE_ID, ROLE_NAME FROM ROLE ORDER BY ROLE_ID")->fet
 
 <!-- DELETE BUTTON -->
 <form action="../../app/admin/user_delete.php" method="POST">
+    <?= csrf_field() ?>
     <input type="hidden" name="user_id" value="<?= $u['USER_ID'] ?>">
 
     <button class="btn-delete"

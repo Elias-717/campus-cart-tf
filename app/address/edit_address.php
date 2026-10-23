@@ -7,6 +7,7 @@ if (!isset($_SESSION['USER_ID'])) {
 }
 
 require_once "../config/db.php";
+require_once __DIR__ . "/../utils/csrf.php";
 
 $db = DB::connect();
 $user_id = $_SESSION['USER_ID'];
@@ -72,7 +73,7 @@ if (!$address) {
     <h2>Edit Address</h2>
 
     <form action="../app/address/update_address.php" method="POST">
-        
+        <?= csrf_field() ?>
         <input type="hidden" name="address_id" value="<?php echo $address_id; ?>">
 
         <label>Address Details *</label>

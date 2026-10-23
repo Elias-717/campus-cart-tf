@@ -1,6 +1,7 @@
 <?php
 require_once "rider_guard.php";
 require_once "../../app/config/db.php";
+require_once __DIR__ . "/../../app/utils/csrf.php";
 
 $db = DB::connect();
 // $riderId is already set by rider_guard.php (from the logged-in rider's USER_ID)
@@ -49,9 +50,11 @@ button{padding:6px 10px}
 <td><?= $r['DELIVERY_STATUS'] ?></td>
 <td>
 <form method="POST" action="../../app/rider/update_delivery_status.php">
+<?= csrf_field() ?>
 <input type="hidden" name="delivery_id" value="<?= $r['DELIVERY_ID'] ?>">
 <select name="status">
 <option value="assigned">Assigned</option>
+<option value="picked_up">Picked Up</option>
 <option value="on_the_way">On The Way</option>
 <option value="delivered">Delivered</option>
 </select>

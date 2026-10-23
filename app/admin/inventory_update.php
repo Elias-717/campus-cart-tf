@@ -2,6 +2,8 @@
 session_start();
 require_once "../../public/admin/admin_guard.php"; 
 require_once "../config/db.php";
+require_once __DIR__ . "/../utils/csrf.php";
+csrf_verify("../../public/admin/inventory.php");
 
 $db = DB::connect();
 

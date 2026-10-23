@@ -2,6 +2,8 @@
 session_start();
 if (!isset($_SESSION['ROLE_ID']) || (int)$_SESSION['ROLE_ID'] !== 3) { header("Location: ../../public/login.html"); exit; }
 require_once "../config/db.php";
+require_once __DIR__ . "/../utils/csrf.php";
+csrf_verify("../../public/admin/orders.php");
 $db = DB::connect();
 
 $order_id = (int)($_POST['order_id'] ?? 0);
