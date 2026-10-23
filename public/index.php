@@ -30,6 +30,47 @@ function loadCategoryProducts(PDO $db, string $categoryName, int $limit = 12): a
 $dbGroceries = loadCategoryProducts($db, "Groceries", 12);
 $dbBeverages = loadCategoryProducts($db, "Beverages", 12);
 $dbBakery    = loadCategoryProducts($db, "Bakery", 12);
+
+/**
+ * Recommended products = best sellers (most ordered).
+ * Ranks products by total quantity sold in ORDER_ITEM.
+ * Falls back to in-stock products that have a real image when there
+ * are no orders yet, so the section is never empty on a fresh install.
+ */
+function loadRecommended(PDO $db, int $limit = 8): array {
+  // 1) Best sellers by quantity ordered
+  $sql = "
+    SELECT p.PRODUCT_ID, p.PRODUCT_NAME, p.PRICE, p.IMAGE_PATH,
+           COALESCE(SUM(oi.QUANTITY), 0) AS SOLD,
+           COALESCE(inv.QUANTITY_AVAILABLE, 0) AS STOCK
+    FROM PRODUCT p
+    LEFT JOIN ORDER_ITEM oi ON oi.PRODUCT_ID = p.PRODUCT_ID
+    LEFT JOIN INVENTORY inv ON inv.PRODUCT_ID = p.PRODUCT_ID
+    GROUP BY p.PRODUCT_ID, p.PRODUCT_NAME, p.PRICE, p.IMAGE_PATH, inv.QUANTITY_AVAILABLE
+    HAVING SOLD > 0
+    ORDER BY SOLD DESC, p.PRODUCT_ID DESC
+    LIMIT $limit
+  ";
+  $rows = $db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+  if (!empty($rows)) return $rows;
+
+  // 2) Fallback: featured = has image + in stock (nicely presentable items first)
+  $fallback = "
+    SELECT p.PRODUCT_ID, p.PRODUCT_NAME, p.PRICE, p.IMAGE_PATH,
+           0 AS SOLD,
+           COALESCE(inv.QUANTITY_AVAILABLE, 0) AS STOCK
+    FROM PRODUCT p
+    LEFT JOIN INVENTORY inv ON inv.PRODUCT_ID = p.PRODUCT_ID
+    ORDER BY
+      (p.IMAGE_PATH IS NOT NULL AND p.IMAGE_PATH <> '') DESC,
+      (COALESCE(inv.QUANTITY_AVAILABLE,0) > 0) DESC,
+      p.PRODUCT_ID DESC
+    LIMIT $limit
+  ";
+  return $db->query($fallback)->fetchAll(PDO::FETCH_ASSOC);
+}
+
+$dbRecommended = loadRecommended($db, 8);
 ?>
 
 <!DOCTYPE html>
@@ -143,6 +184,14 @@ $dbBakery    = loadCategoryProducts($db, "Bakery", 12);
 
     <section class="highlight-section">
       <div class="section-title">
+        <h3>⭐ Recommended for You</h3>
+        <a href="products.php" class="view-all">See All Products</a>
+      </div>
+      <div class="product-slider" id="recommended-highlights"></div>
+    </section>
+
+    <section class="highlight-section">
+      <div class="section-title">
         <h3>Grocery Essentials</h3>
         <a href="products.php?cat=groceries" class="view-all">See All Groceries</a>
       </div>
@@ -202,7 +251,8 @@ $dbBakery    = loadCategoryProducts($db, "Bakery", 12);
       const dbProducts = {
         grocery: <?= json_encode($dbGroceries, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>,
         beverage: <?= json_encode($dbBeverages, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>,
-        bakery: <?= json_encode($dbBakery, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
+        bakery: <?= json_encode($dbBakery, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>,
+        recommended: <?= json_encode($dbRecommended, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
       };
     </script>
 
@@ -401,6 +451,7 @@ $dbBakery    = loadCategoryProducts($db, "Bakery", 12);
       }
 
       window.onload = () => {
+        renderSection("recommended-highlights", [], dbProducts.recommended);
         renderSection("grocery-highlights", products.grocery, dbProducts.grocery);
         renderSection("beverage-highlights", products.beverage, dbProducts.beverage);
         renderSection("bakery-highlights", products.bakery, dbProducts.bakery);
