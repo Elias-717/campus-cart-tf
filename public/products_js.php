@@ -100,8 +100,25 @@ const categoryData = [
    DB products come from products.php:
    window.DB_PRODUCTS = [...]
 ========================== */
+const DEFAULT_IMG = "Images/default.svg";
 const dbProducts = Array.isArray(window.DB_PRODUCTS) ? window.DB_PRODUCTS : [];
-let allProducts = [...sampleProducts, ...dbProducts];
+
+/* Flag which products have a real image (DB items use default.png placeholder
+   from products.php when IMAGE_PATH is empty). Sample products always have one. */
+function markImage(p) {
+  const img = p.img || "";
+  const hasImage = img !== "" && !/default\.(png|svg)$/i.test(img);
+  return { ...p, img: hasImage ? img : DEFAULT_IMG, hasImage };
+}
+
+/* Merge sample + DB, de-duplicate by name (DB wins), interesting (with image) first */
+const _byName = new Map();
+[...sampleProducts, ...dbProducts].map(markImage).forEach(p => {
+  _byName.set(String(p.name).trim().toLowerCase(), p);
+});
+let allProducts = [..._byName.values()].sort(
+  (a, b) => (b.hasImage === true) - (a.hasImage === true)
+);
 
 /* ==========================
    MEGA MENU
@@ -190,7 +207,16 @@ function renderProducts(products, title) {
   if (!grid) return;
 
   if (!products || products.length === 0) {
-    grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:40px;">No items found.</p>`;
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#666;">
+        <i class="fa-solid fa-magnifying-glass" style="font-size:2.4rem;color:#c3cbe6;margin-bottom:14px;"></i>
+        <h3 style="color:#1f2f5c;margin-bottom:6px;">No products found</h3>
+        <p style="margin-bottom:18px;">We couldn't find anything matching your search or category.</p>
+        <button onclick="updateFilter('all','All Products')"
+          style="border:none;background:#2f4fa2;color:#fff;font-weight:800;padding:11px 20px;border-radius:999px;cursor:pointer;">
+          <i class="fa-solid fa-rotate-left"></i> View All Products
+        </button>
+      </div>`;
     if (count) count.innerText = `Showing 0 items`;
     return;
   }
@@ -202,8 +228,8 @@ function renderProducts(products, title) {
     return `
       <div class="p-card">
         <div class="p-img">
-          <img src="${escapeAttr(p.img || 'Images/default.png')}"
-               onerror="this.src='Images/default.png'">
+          <img src="${escapeAttr(p.img || DEFAULT_IMG)}" loading="lazy"
+               onerror="this.onerror=null;this.src='${DEFAULT_IMG}'">
         </div>
         <div class="p-name" data-product-id="${escapeAttr(pid)}">${escapeHtml(p.name || '')}</div>
         <div class="p-price">RM <span data-price="${price.toFixed(2)}">${price.toFixed(2)}</span></div>

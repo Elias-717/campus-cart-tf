@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | CampusCart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root{ --royal-blue:#2f4fa2; --brand-yellow:#f6ee59; --muted-navy:#1f2f5c; }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;}
+    body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f4f7ff,#fff);color:#333;padding:20px;}
+    .box{text-align:center;max-width:520px;}
+    .logo-area{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:30px;}
+    .tf-logo-img{width:45px;height:45px;background:var(--brand-yellow);display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:900;color:var(--royal-blue);font-size:1.3rem;border:2px solid var(--royal-blue);}
+    .brand-name{color:var(--royal-blue);font-size:1.5rem;font-weight:800;letter-spacing:-1px;}
+    .code{font-size:7rem;font-weight:900;color:var(--royal-blue);line-height:1;letter-spacing:-4px;}
+    .cart-icon{color:var(--brand-yellow);-webkit-text-stroke:2px var(--royal-blue);}
+    h1{color:var(--muted-navy);font-size:1.6rem;margin:10px 0;}
+    p{color:#666;font-size:1.02rem;margin-bottom:28px;line-height:1.6;}
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease;}
+    .btn-primary{background:linear-gradient(135deg,#2f4fa2,#1c3b8a);color:#fff;box-shadow:0 8px 18px rgba(47,79,162,.35);}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(47,79,162,.45);}
+    .btn-ghost{background:rgba(0,0,0,.04);color:var(--muted-navy);border:1px solid rgba(0,0,0,.1);}
+    .btn-ghost:hover{background:rgba(0,0,0,.07);}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="logo-area">
+      <div class="tf-logo-img">TF</div>
+      <span class="brand-name">CampusCart</span>
+    </div>
+
+    <div class="code">4<i class="fa-solid fa-cart-shopping cart-icon"></i>4</div>
+    <h1>Oops! Page not found</h1>
+    <p>The page you're looking for took a wrong turn on the way to the hostel. Let's get you back on track.</p>
+
+    <div class="actions">
+      <a href="/campus_cart/public/index.php" class="btn btn-primary"><i class="fa-solid fa-house"></i> Back to Home</a>
+      <a href="/campus_cart/public/products.php" class="btn btn-ghost"><i class="fa-solid fa-store"></i> Browse Products</a>
+    </div>
+  </div>
+</body>
+</html>

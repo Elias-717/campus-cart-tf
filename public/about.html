@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | CampusCart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root{ --royal-blue:#2f4fa2; --brand-yellow:#f6ee59; --muted-navy:#1f2f5c; --charcoal:#333; }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;}
+    body{background:#fafafa;color:var(--charcoal);}
+    .top-banner{background:var(--muted-navy);color:#fff;text-align:center;padding:10px;font-size:.85rem;}
+    header{background:var(--royal-blue);position:sticky;top:0;z-index:100;box-shadow:0 4px 15px rgba(0,0,0,.1);}
+    .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:15px 5%;}
+    .logo-area{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .tf-logo-img{width:45px;height:45px;background:var(--brand-yellow);display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:900;color:var(--royal-blue);font-size:1.3rem;border:2px solid #fff;}
+    .brand-name{color:#fff;font-size:1.5rem;font-weight:800;letter-spacing:-1px;}
+    .nav a.back{color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px;}
+
+    .hero{background:linear-gradient(135deg,var(--royal-blue),#1c3b8a);color:#fff;padding:60px 5%;text-align:center;}
+    .hero h1{font-size:2.4rem;margin-bottom:10px;}
+    .hero p{opacity:.9;max-width:640px;margin:auto;font-size:1.05rem;}
+
+    .container{max-width:1000px;margin:40px auto;padding:0 5%;}
+    .section{background:#fff;border-radius:16px;box-shadow:0 12px 28px rgba(0,0,0,.06);padding:30px;margin-bottom:24px;}
+    .section h2{color:var(--muted-navy);margin-bottom:12px;font-size:1.5rem;}
+    .section p{line-height:1.7;color:#555;margin-bottom:12px;}
+
+    .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:10px;}
+    .value-card{background:#f7f9ff;border:1px solid rgba(47,79,162,.12);border-radius:14px;padding:22px;text-align:center;}
+    .value-card i{font-size:2rem;color:var(--royal-blue);margin-bottom:12px;}
+    .value-card h3{color:var(--muted-navy);margin-bottom:8px;font-size:1.1rem;}
+    .value-card p{font-size:.92rem;color:#666;}
+
+    .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:10px;}
+    .member{background:#f7f9ff;border-radius:14px;padding:20px;text-align:center;}
+    .member .avatar{width:64px;height:64px;border-radius:50%;background:var(--royal-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.4rem;margin:0 auto 12px;}
+    .member .name{font-weight:800;color:var(--muted-navy);}
+    .member .role{font-size:.85rem;color:#888;margin-top:2px;}
+
+    footer{background:var(--muted-navy);color:#cfd6ea;text-align:center;padding:24px;margin-top:40px;font-size:.9rem;}
+
+    @media(max-width:600px){ .hero h1{font-size:1.8rem;} }
+  </style>
+</head>
+<body>
+  <div class="top-banner">🛒 Order Online. Delivered Directly to Your AIU Hostel!</div>
+  <header>
+    <div class="nav">
+      <a href="index.php" class="logo-area">
+        <div class="tf-logo-img">TF</div>
+        <span class="brand-name">CampusCart</span>
+      </a>
+      <a href="index.php" class="back"><i class="fa-solid fa-house"></i> Back to Home</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>About CampusCart</h1>
+    <p>The student-led delivery service bringing daily essentials straight to your AIU hostel door — fast, affordable, and reliable.</p>
+  </section>
+
+  <div class="container">
+    <div class="section">
+      <h2>Who We Are</h2>
+      <p>CampusCart is a campus grocery-delivery platform built by students, for students. We partner with TF Value-Mart to make restocking your dorm as simple as a few taps — no long walks, no heavy bags, no wasted study time.</p>
+      <p>From instant noodles at midnight to exam-week coffee runs, we deliver what campus life actually needs, right when you need it.</p>
+    </div>
+
+    <div class="section">
+      <h2>Why Choose Us</h2>
+      <div class="values">
+        <div class="value-card">
+          <i class="fa-solid fa-bolt"></i>
+          <h3>Fast Delivery</h3>
+          <p>Orders delivered straight to your hostel block, often within the hour.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-tag"></i>
+          <h3>Student Prices</h3>
+          <p>Fair, transparent pricing with no hidden fees — made for a student budget.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-box-open"></i>
+          <h3>Everyday Range</h3>
+          <p>Groceries, drinks, bakery, snacks, toiletries, and more — all in one place.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-people-group"></i>
+          <h3>By Students</h3>
+          <p>Built and run by your peers who understand campus life firsthand.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Meet the Team</h2>
+      <div class="team">
+        <div class="member"><div class="avatar">K</div><div class="name">Kyaw Zin Win</div><div class="role">Developer</div></div>
+        <div class="member"><div class="avatar">M</div><div class="name">May Myat Noe Lwin</div><div class="role">Developer</div></div>
+        <div class="member"><div class="avatar">E</div><div class="name">Elias Nashwan</div><div class="role">Developer</div></div>
+        <div class="member"><div class="avatar">M</div><div class="name">Maryam Hussaina</div><div class="role">Developer</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 CampusCart | All Rights Reserved</footer>
+</body>
+</html>

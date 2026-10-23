@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs | CampusCart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root{ --royal-blue:#2f4fa2; --brand-yellow:#f6ee59; --muted-navy:#1f2f5c; --charcoal:#333; }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;}
+    body{background:#fafafa;color:var(--charcoal);}
+    .top-banner{background:var(--muted-navy);color:#fff;text-align:center;padding:10px;font-size:.85rem;}
+    header{background:var(--royal-blue);position:sticky;top:0;z-index:100;box-shadow:0 4px 15px rgba(0,0,0,.1);}
+    .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:15px 5%;}
+    .logo-area{display:flex;align-items:center;gap:12px;text-decoration:none;}
+    .tf-logo-img{width:45px;height:45px;background:var(--brand-yellow);display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:900;color:var(--royal-blue);font-size:1.3rem;border:2px solid #fff;}
+    .brand-name{color:#fff;font-size:1.5rem;font-weight:800;letter-spacing:-1px;}
+    .nav a.back{color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px;}
+
+    .hero{background:linear-gradient(135deg,var(--royal-blue),#1c3b8a);color:#fff;padding:50px 5%;text-align:center;}
+    .hero h1{font-size:2.2rem;margin-bottom:8px;}
+    .hero p{opacity:.9;}
+
+    .container{max-width:820px;margin:40px auto;padding:0 5%;}
+    .faq-item{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;margin-bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,.05);overflow:hidden;}
+    .faq-q{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;cursor:pointer;font-weight:800;color:var(--muted-navy);font-size:1.02rem;}
+    .faq-q i{transition:transform .25s ease;color:var(--royal-blue);}
+    .faq-item.open .faq-q i{transform:rotate(180deg);}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:#555;line-height:1.7;padding:0 20px;}
+    .faq-item.open .faq-a{max-height:300px;padding:0 20px 18px;}
+
+    footer{background:var(--muted-navy);color:#cfd6ea;text-align:center;padding:24px;margin-top:40px;font-size:.9rem;}
+  </style>
+</head>
+<body>
+  <div class="top-banner">🛒 Order Online. Delivered Directly to Your AIU Hostel!</div>
+  <header>
+    <div class="nav">
+      <a href="index.php" class="logo-area">
+        <div class="tf-logo-img">TF</div>
+        <span class="brand-name">CampusCart</span>
+      </a>
+      <a href="index.php" class="back"><i class="fa-solid fa-house"></i> Back to Home</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about ordering with CampusCart.</p>
+  </section>
+
+  <div class="container" id="faqList">
+    <div class="faq-item">
+      <div class="faq-q">How do I place an order? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Browse products on the homepage or catalog, set a quantity, and click "Add to Cart." When you're ready, open your cart and place the order. You'll need an account and a saved delivery address.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Where do you deliver? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">We deliver to AIU hostel blocks. Add your hostel name and room number in your address settings so our riders can find you.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do I pay? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Orders are currently Cash on Delivery (COD). Pay the rider directly when your order arrives.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How long does delivery take? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Most orders arrive within the hour during operating times, depending on rider availability and your order size.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I change or cancel my order? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Contact support as soon as possible. Once an order is marked as "on the way," it may no longer be possible to change it.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do I become a rider? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Register for an account and choose "Rider" as your role. Once approved, you'll get access to the rider dashboard to manage deliveries.</div>
+    </div>
+  </div>
+
+  <footer>© 2025 CampusCart | All Rights Reserved</footer>
+
+  <script>
+    document.querySelectorAll(".faq-q").forEach((q) => {
+      q.addEventListener("click", () => q.parentElement.classList.toggle("open"));
+    });
+  </script>
+</body>
+</html>

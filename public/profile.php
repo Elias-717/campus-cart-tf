@@ -658,8 +658,10 @@ input {
   <h3>Address</h3>
 
   <?php if (!$defaultAddress): ?>
-    <div style="color:#666;font-weight:700;">
-      No default address selected.
+    <div style="background:#fafbff;border:1px dashed rgba(47,79,162,.3);border-radius:14px;padding:28px 20px;text-align:center;">
+      <i class="fa-solid fa-location-dot" style="font-size:1.6rem;color:var(--royal-blue);margin-bottom:10px;"></i>
+      <div style="font-weight:800;color:var(--muted-navy);margin-bottom:4px;">No delivery address yet</div>
+      <div style="color:#666;font-weight:600;font-size:.92rem;">Add your hostel and room so we can deliver your orders.</div>
     </div>
 
   <?php else: ?>

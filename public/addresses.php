@@ -372,6 +372,21 @@ $toast = toastMessage();
   <h1 style="color:var(--muted-navy); margin-bottom:4px;">Manage Addresses</h1>
   <p style="color:#666;font-weight:600;">Add, edit, or set your default delivery address.</p>
 
+  <?php if (empty($addresses)): ?>
+    <div style="background:#fff;border:1px dashed rgba(47,79,162,.3);border-radius:16px;padding:50px 24px;text-align:center;margin-top:10px;box-shadow:0 12px 28px rgba(0,0,0,.05);">
+      <div style="width:72px;height:72px;border-radius:50%;background:rgba(47,79,162,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <i class="fa-solid fa-location-dot" style="font-size:1.8rem;color:var(--royal-blue);"></i>
+      </div>
+      <h2 style="color:var(--muted-navy);margin-bottom:6px;">No addresses yet</h2>
+      <p style="color:#666;font-weight:600;margin-bottom:20px;max-width:420px;margin-left:auto;margin-right:auto;">
+        Add your hostel and room details so riders know where to deliver your orders.
+      </p>
+      <button class="pill" style="background:var(--royal-blue);" onclick="openAddModal()">
+        <i class="fa-solid fa-plus"></i> Add Your First Address
+      </button>
+    </div>
+  <?php endif; ?>
+
   <div class="grid">
     <?php $i=1; foreach ($addresses as $a): ?>
       <div class="card" style="position:relative;">

@@ -1,0 +1,2 @@
+# Serve the custom 404 page for missing resources
+ErrorDocument 404 /campus_cart/public/404.html

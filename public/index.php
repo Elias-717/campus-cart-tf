@@ -240,25 +240,53 @@ $dbBakery    = loadCategoryProducts($db, "Bakery", 12);
       ];
 
       // ✅ Merge sample + DB and render
+      const DEFAULT_IMG = "Images/default.svg";
+
       function renderSection(sectionId, sampleList, dbList) {
         const container = document.getElementById(sectionId);
         container.innerHTML = "";
 
-        // Convert DB rows into same structure as sample
-        const convertedDb = (dbList || []).map(p => ({
-          id: parseInt(p.PRODUCT_ID),
-          name: p.PRODUCT_NAME,
-          price: String(parseFloat(p.PRICE).toFixed(2)),
-          img: (p.IMAGE_PATH && String(p.IMAGE_PATH).trim() !== "") ? p.IMAGE_PATH : "Images/default.png"
+        // Convert DB rows into same structure as sample.
+        // hasImage = true only when the product ships a real image path.
+        const convertedDb = (dbList || []).map(p => {
+          const hasImage = p.IMAGE_PATH && String(p.IMAGE_PATH).trim() !== "";
+          return {
+            id: parseInt(p.PRODUCT_ID),
+            name: p.PRODUCT_NAME,
+            price: String(parseFloat(p.PRICE).toFixed(2)),
+            img: hasImage ? p.IMAGE_PATH : DEFAULT_IMG,
+            hasImage: !!hasImage
+          };
+        });
+
+        const sampleItems = (sampleList || []).map(p => ({
+          id: p.id, name: p.name, price: p.price, img: p.img, hasImage: true
         }));
 
-        const merged = [...sampleList, ...convertedDb];
+        // Merge, then de-duplicate by (case-insensitive) name. DB wins over sample.
+        const byName = new Map();
+        [...sampleItems, ...convertedDb].forEach(p => {
+          byName.set(String(p.name).trim().toLowerCase(), p);
+        });
+        let merged = [...byName.values()];
+
+        // "Interesting first": products with a real image come before placeholders.
+        merged.sort((a, b) => (b.hasImage === true) - (a.hasImage === true));
+
+        if (merged.length === 0) {
+          container.innerHTML = `
+            <div style="padding:30px 20px;color:#888;font-weight:600;text-align:center;width:100%;">
+              <i class="fa-solid fa-box-open" style="font-size:1.6rem;color:#c3cbe6;margin-bottom:8px;display:block;"></i>
+              No items in this category yet. Check back soon!
+            </div>`;
+          return;
+        }
 
         merged.forEach((p) => {
           container.innerHTML += `
             <div class="product-card">
               <div class="product-img" onclick="window.location.href='products.php?id=${p.id}'">
-                <img src="${p.img}" alt="${p.name}" onerror="this.src='Images/default.png'">
+                <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${DEFAULT_IMG}'">
               </div>
 
               <div class="product-name">${p.name}</div>
@@ -289,7 +317,7 @@ $dbBakery    = loadCategoryProducts($db, "Bakery", 12);
           id: parseInt(p.PRODUCT_ID),
           name: p.PRODUCT_NAME,
           price: String(parseFloat(p.PRICE).toFixed(2)),
-          img: (p.IMAGE_PATH && String(p.IMAGE_PATH).trim() !== "") ? p.IMAGE_PATH : "Images/default.png"
+          img: (p.IMAGE_PATH && String(p.IMAGE_PATH).trim() !== "") ? p.IMAGE_PATH : "Images/default.svg"
         }));
 
         const sampleFound = allSample.find(p => parseInt(p.id) === parseInt(productId));
