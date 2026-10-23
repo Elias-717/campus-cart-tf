@@ -353,17 +353,14 @@
           body: formData,
         });
 
-        const result = await res.text();
+        const result = (await res.text()).trim();
 
-        if (result === "SUCCESS") {
-          alert("Registration successful!");
-          window.location.href = "login.html";
+        if (result === "REGISTER_SUCCESS") {
+          window.location.href = "login.html?registered=1";
         } else if (result === "EMAIL_EXISTS") {
-          alert("Email already registered!");
-        } else if (result === "PASSWORD_MISMATCH") {
-          alert("Passwords do not match.");
+          alert("That email is already registered. Try logging in instead.");
         } else {
-          alert(result);
+          alert("Registration failed: " + result);
         }
       });
     </script>

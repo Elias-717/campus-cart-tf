@@ -2,174 +2,207 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CampusCart | Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
     <style>
       :root {
         --royal-blue: #2f4fa2;
         --brand-yellow: #f6ee59;
+        --muted-navy: #1f2f5c;
+        --input-bg: rgba(255, 255, 255, 0.65);
+        --input-border: rgba(0, 0, 0, 0.12);
       }
-      body {
-        background: #f8f9fb;
+      * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", sans-serif; }
+      body { display: flex; height: 100vh; background: #fff; }
+
+      /* LEFT HERO */
+      .auth-side-bg {
+        flex: 1.2;
+        background: linear-gradient(rgba(47,79,162,.7), rgba(47,79,162,.7)),
+          url("Images/carousel/7e1c48877961f1071b97820878ad58eb.jpg");
+        background-size: cover;
+        background-position: center;
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 100vh;
-        font-family: "Inter", sans-serif;
-      }
-      .login-card {
-        background: white;
+        color: #fff;
         padding: 40px;
-        border-radius: 15px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-        width: 100%;
-        max-width: 400px;
         text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
       }
-      .logo {
+
+      /* RIGHT FORM */
+      .form-side {
+        flex: 1;
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .logo-area {
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: 10px;
-        font-weight: 800;
-        color: var(--royal-blue);
-        font-size: 1.5rem;
+        gap: 12px;
         margin-bottom: 20px;
+        color: var(--royal-blue);
+        font-weight: 800;
+        font-size: 1.6rem;
       }
-      .logo-sq {
+      .logo-square {
         background: var(--brand-yellow);
-        padding: 5px 10px;
-        border-radius: 5px;
+        padding: 7px 12px;
+        border-radius: 6px;
         border: 2px solid var(--royal-blue);
       }
+      h2 { font-size: 2rem; color: var(--muted-navy); margin-bottom: 6px; }
+      .subtitle { font-size: 0.9rem; color: #777; margin-bottom: 30px; }
 
-      h1 {
-        font-size: 1.5rem;
-        margin-bottom: 10px;
-        color: #333;
-      }
-      .subtitle {
-        color: #888;
-        margin-bottom: 30px;
-        font-size: 0.9rem;
-      }
-
-      input {
+      .input-group { margin-bottom: 20px; position: relative; }
+      .input-group input {
         width: 100%;
-        padding: 12px;
-        margin-bottom: 15px;
-        border: 1px solid #ddd;
-        border-radius: 8px;
+        padding: 14px 16px;
+        background: var(--input-bg);
+        border: 1px solid var(--input-border);
+        border-radius: 12px;
         outline: none;
+        transition: 0.25s;
+        font-size: 0.95rem;
       }
+      .input-group input:focus {
+        border-color: var(--royal-blue);
+        box-shadow: 0 0 8px rgba(47, 79, 162, 0.3);
+      }
+      .input-group label {
+        position: absolute;
+        left: 16px;
+        top: 14px;
+        color: #777;
+        font-size: 0.87rem;
+        transition: 0.25s;
+        pointer-events: none;
+      }
+      .input-group input:focus + label,
+      .input-group input:not(:placeholder-shown) + label {
+        top: -8px;
+        left: 12px;
+        background: white;
+        padding: 0 6px;
+        font-size: 0.75rem;
+        color: var(--royal-blue);
+      }
+      .toggle-pass {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        opacity: 0.6;
+        transition: 0.2s;
+      }
+      .toggle-pass:hover { opacity: 1; }
+
       .login-btn {
+        display: block;
         width: 50%;
+        margin: 10px auto 0;
         padding: 14px;
-        background: linear-gradient(135deg, #2f4fa2, #3b63d1);
+        background: linear-gradient(135deg, #2f4fa2, #1c3b8a);
         color: white;
         border: none;
-        border-radius: 30px; /* 🔑 pill-style button */
+        border-radius: 30px;
         font-weight: 700;
         font-size: 0.95rem;
         cursor: pointer;
         box-shadow: 0 8px 18px rgba(47, 79, 162, 0.35);
-        transition: transform 0.25s ease, box-shadow 0.25s ease,
-          background 0.25s ease;
+        transition: 0.25s;
       }
-
       .login-btn:hover {
-        background: linear-gradient(135deg, #3b63d1, #2f4fa2);
         transform: translateY(-2px);
         box-shadow: 0 12px 25px rgba(47, 79, 162, 0.45);
       }
 
-      .login-btn:active {
-        transform: translateY(0);
-        box-shadow: 0 6px 12px rgba(47, 79, 162, 0.3);
-      }
+      .footer-link { text-align: center; margin-top: 20px; font-size: 0.9rem; color: #666; }
+      .footer-link a { color: var(--royal-blue); font-weight: 700; text-decoration: none; }
 
-      .footer-text {
-        margin-top: 20px;
-        font-size: 0.85rem;
-        color: #666;
-      }
-      .footer-text a {
-        color: var(--royal-blue);
+      .home-link {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        color: #fff;
         font-weight: 700;
-        text-decoration: none;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        z-index: 2;
       }
 
-      /* ==================================================
-   📱 RESPONSIVE INPUT & BUTTON WIDTH (IMPROVED)
-   ================================================== */
-
-      /* Tablets */
       @media (max-width: 768px) {
-        input,
-        .login-btn {
-          width: 85%; /* balanced tablet width */
-          margin-left: auto;
-          margin-right: auto;
-          display: block;
-        }
-      }
-
-      /* Small phones */
-      @media (max-width: 480px) {
-        input,
-        .login-btn {
-          width: 90%; /* 🔑 wider for usability */
-        }
-      }
-
-      /* Very small phones (optional but recommended) */
-      @media (max-width: 360px) {
-        input,
-        .login-btn {
-          width: 95%; /* maximum comfort */
-        }
-      }
-
-      .login-btn {
-        width: 50%; /* 🔑 fixed width for larger screens */
-      }
-
-      .login-btn:disabled {
-        opacity: 0.7;
-        cursor: not-allowed;
-        box-shadow: none;
+        body { flex-direction: column; }
+        .auth-side-bg { display: none; }
+        .form-side { padding: 30px; }
+        .login-btn { width: 70%; }
+        .home-link { color: var(--royal-blue); }
       }
     </style>
   </head>
   <body>
-    <div class="login-card">
-      <div class="logo">
-        <div class="logo-sq">TF</div>
+    <a href="index.php" class="home-link"><i class="fa-solid fa-house"></i> Home</a>
+
+    <div class="auth-side-bg">Welcome Back to CampusCart.</div>
+
+    <div class="form-side">
+      <div class="logo-area">
+        <div class="logo-square">TF</div>
         CampusCart
       </div>
-      <h1>Welcome back</h1>
-      <p class="subtitle">Please enter your details</p>
+
+      <h2>Welcome back</h2>
+      <p class="subtitle">Please enter your details to sign in</p>
+
+      <div id="errorBanner" style="display:none;background:#fff0f0;border:1px solid #ffb3b3;color:#b10000;padding:12px 14px;border-radius:12px;font-weight:700;font-size:.9rem;margin-bottom:18px;">
+        <i class="fa-solid fa-triangle-exclamation"></i> Invalid email or password.
+      </div>
+
+      <div id="successBanner" style="display:none;background:#e8f7ef;border:1px solid #b7e4c7;color:#1b7f4d;padding:12px 14px;border-radius:12px;font-weight:700;font-size:.9rem;margin-bottom:18px;">
+        <i class="fa-solid fa-circle-check"></i> Account created! Please log in.
+      </div>
+
       <form id="loginForm" method="POST" action="../app/auth/login.php">
-        <input
-          type="email"
-          name="email"
-          id="loginEmail"
-          placeholder="Email address"
-          required
-        />
-        <input
-          type="password"
-          name="password"
-          id="loginPass"
-          placeholder="Password"
-          required
-        />
+        <div class="input-group">
+          <input type="email" name="email" id="loginEmail" placeholder=" " required />
+          <label>Email address</label>
+        </div>
+
+        <div class="input-group">
+          <input type="password" name="password" id="loginPass" placeholder=" " required />
+          <label>Password</label>
+          <span class="toggle-pass" onclick="togglePass()"><i class="fa-regular fa-eye" id="eyeIcon"></i></span>
+        </div>
+
         <button type="submit" class="login-btn">Login</button>
       </form>
 
-      <p class="footer-text">
+      <p class="footer-link">
         Don't have an account? <a href="register.html">Sign up</a>
       </p>
     </div>
-    <!-- <script src="./js/auth.js"></script> -->
+
+    <script>
+      function togglePass() {
+        const input = document.getElementById("loginPass");
+        const icon = document.getElementById("eyeIcon");
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        icon.className = show ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+      }
+
+      // Banners driven by query params
+      const params = new URLSearchParams(location.search);
+      if (params.has("error")) document.getElementById("errorBanner").style.display = "block";
+      if (params.has("registered")) document.getElementById("successBanner").style.display = "block";
+    </script>
   </body>
 </html>

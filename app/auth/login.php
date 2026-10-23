@@ -17,13 +17,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$user) {
-        echo "<script>alert('Invalid email or password.'); window.location.href='../../public/login.html';</script>";
+        header("Location: ../../public/login.html?error=1");
         exit;
     }
 
     // 2. Verify password hash
     if (!password_verify($password, $user['PASSWORD_HASH'])) {
-        echo "<script>alert('Invalid email or password.'); window.location.href='../../public/login.html';</script>";
+        header("Location: ../../public/login.html?error=1");
         exit;
     }
 
